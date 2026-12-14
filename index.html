@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledger — monthly budget</title>
+  <meta name="description" content="A small, fast budget tracker that keeps your data in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2733'/%3E%3Crect x='7' y='18' width='4' height='7' fill='%23fff'/%3E%3Crect x='14' y='12' width='4' height='13' fill='%23fff'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%23d39a1e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ledger</div>
+
+    <nav class="month" aria-label="Month">
+      <button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
+      <h1 id="monthTitle">—</h1>
+      <button class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="text-btn" id="exportBtn">Export CSV</button>
+      <label class="text-btn" for="importInput">Import CSV</label>
+      <input type="file" id="importInput" accept=".csv,text/csv" hidden>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="side">
+      <section class="pace" aria-labelledby="paceTitle">
+        <h2 id="paceTitle" class="visually-hidden">Budget</h2>
+        <p class="pace-left"><span id="leftAmount">$0</span> <span id="leftLabel">left to spend</span></p>
+        <div class="bar" id="budgetBar" role="img" aria-label="">
+          <div class="bar-fill" id="barFill"></div>
+          <div class="bar-pace" id="barPace" title="Where you'd be at an even pace"></div>
+        </div>
+        <p class="pace-note" id="paceNote"></p>
+        <dl class="totals">
+          <div><dt>Income</dt><dd id="incomeTotal">$0</dd></div>
+          <div><dt>Spent</dt><dd id="spentTotal">$0</dd></div>
+          <div>
+            <dt>Budget</dt>
+            <dd>
+              <button class="budget-edit" id="budgetEdit" aria-label="Change monthly budget"></button>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="breakdown" aria-labelledby="breakdownTitle">
+        <h2 id="breakdownTitle">Where it went</h2>
+        <ul id="categoryBars" class="cat-bars"></ul>
+      </section>
+
+      <section class="entry" aria-labelledby="formTitle">
+        <h2 id="formTitle">Add a transaction</h2>
+        <form id="txForm" novalidate>
+          <div class="type-switch" role="radiogroup" aria-label="Type">
+            <label><input type="radio" name="type" value="expense" checked> Expense</label>
+            <label><input type="radio" name="type" value="income"> Income</label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>Amount</span>
+              <input name="amount" inputmode="decimal" placeholder="0.00" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Date</span>
+              <input name="date" type="date">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Category</span>
+            <select name="category"></select>
+          </label>
+
+          <label class="field">
+            <span>Note <em>(optional)</em></span>
+            <input name="note" maxlength="80" autocomplete="off">
+          </label>
+
+          <p class="form-error" id="formError" role="alert"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="primary" id="submitBtn">Add transaction</button>
+            <button type="button" class="text-btn" id="cancelEdit" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+
+    <section class="history" aria-labelledby="historyTitle">
+      <div class="history-head">
+        <h2 id="historyTitle">Transactions</h2>
+        <div class="filters">
+          <input type="search" id="search" placeholder="Search notes and categories" aria-label="Search">
+          <select id="typeFilter" aria-label="Filter by type">
+            <option value="all">All</option>
+            <option value="expense">Expenses</option>
+            <option value="income">Income</option>
+          </select>
+          <select id="categoryFilter" aria-label="Filter by category"></select>
+        </div>
+      </div>
+      <div id="txList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button class="text-btn" id="toastUndo">Undo</button>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
