@@ -45,3 +45,4 @@ Or use the VS Code "Live Server" extension.
 - Recurring transactions (rent, subscriptions)
 - Per-category budgets
 - Sync across devices with a small backend
+
